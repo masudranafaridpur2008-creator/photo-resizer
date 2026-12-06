@@ -25,15 +25,18 @@
         }
         h2 { color: #1e293b; margin-bottom: 10px; }
         p { color: #64748b; font-size: 14px; }
-        .ad-box {
-            background: #e2e8f0;
-            padding: 15px;
+        .promo-banner {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            padding: 12px;
             margin: 15px 0;
             border-radius: 8px;
-            color: #475569;
-            font-size: 13px;
-            border: 1px dashed #94a3b8;
+            font-size: 14px;
+            font-weight: bold;
+            display: block;
+            text-decoration: none;
         }
+        .promo-banner:hover { opacity: 0.95; }
         input, select, button {
             width: 100%;
             padding: 12px;
@@ -64,8 +67,7 @@
     <h2>📸 সহজ ফটো রিসাইজার</h2>
     <p>চাকরি বা ভর্তির আবেদনের জন্য ছবির সাইজ ঠিক করুন এক ক্লিকেই</p>
 
-    <!-- এখানে আপনার বিজ্ঞাপনের কোড বসাবেন -->
-    <div class="ad-box">[ এখানে আপনার বিজ্ঞাপন (Ad) দেখাবে ]</div>
+    <a href="https://up1cm.com" target="_blank" class="promo-banner">🎁 বিশেষ অফার ও ফ্রি গাইড দেখতে এখানে ক্লিক করুন</a>
 
     <input type="file" id="upload" accept="image/*">
 
@@ -85,14 +87,19 @@
     
     <canvas id="canvas"></canvas>
     <a id="downloadLink" download="resized-photo.jpg">
-        <button id="downloadBtn">ডাউনলোড করুন (Download)</button>
+        <button id="downloadBtn" onclick="openAd()">ডাউনলোড করুন (Download)</button>
     </a>
 
-    <!-- নিচের বিজ্ঞাপনের জায়গা -->
-    <div class="ad-box">[ নিচের বিজ্ঞাপনের (Ad) জায়গা ]</div>
+    <a href="https://up1cm.com" target="_blank" class="promo-banner" style="background: linear-gradient(135deg, #f59e0b, #d97706);">🔥 অনলাইন চাকরির প্রস্তুতি ও ফ্রি রিসোর্স</a>
 </div>
 
 <script>
+    const adLink = "https://up1cm.com";
+
+    function openAd() {
+        window.open(adLink, '_blank');
+    }
+
     function applyPreset() {
         const preset = document.getElementById('preset').value;
         if (preset !== 'custom') {
@@ -108,6 +115,8 @@
             alert("দয়া করে প্রথমে একটি ছবি সিলেক্ট করুন!");
             return;
         }
+
+        openAd();
 
         const width = parseInt(document.getElementById('width').value);
         const height = parseInt(document.getElementById('height').value);
